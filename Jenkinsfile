@@ -79,7 +79,7 @@ pipeline {
                 }
                 script {
                     // Headless Chrome runs inside the container; host networking lets it reach the app on :8200.
-                    docker.image(env.TEST_IMAGE).inside('--network host --shm-size=512m -e HOME=/tmp') {
+                    docker.image(env.TEST_IMAGE).inside('--entrypoint= --network host --shm-size=512m -e HOME=/tmp') {
                         dir('selenium-tests') {
                             sh 'mvn -B -ntp -Duser.home=/tmp -Dmaven.repo.local=$WORKSPACE/.m2 -DbaseUrl=$APP_URL clean test'
                         }
